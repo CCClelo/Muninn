@@ -34,19 +34,19 @@ class TestNamedProfileMultiplexerGuard:
     """_guard_named_profile_under_multiplexer is inert unless all conditions hold."""
 
     def test_inert_for_default_profile(self, monkeypatch):
-        from hermes_cli import gateway as gw
+        from muninn_cli import gateway as gw
         monkeypatch.setattr(gw, "_profile_suffix", lambda: "")
         # Should return without raising (default profile => guard N/A).
         gw._guard_named_profile_under_multiplexer(force=False)
 
     def test_force_bypasses(self, monkeypatch):
-        from hermes_cli import gateway as gw
+        from muninn_cli import gateway as gw
         # Even if it looks like a named profile, force returns immediately.
         monkeypatch.setattr(gw, "_profile_suffix", lambda: "coder")
         gw._guard_named_profile_under_multiplexer(force=True)
 
     def test_inert_when_no_default_gateway_running(self, monkeypatch, tmp_path):
-        from hermes_cli import gateway as gw
+        from muninn_cli import gateway as gw
         monkeypatch.setattr(gw, "_profile_suffix", lambda: "coder")
         monkeypatch.setattr(
             "muninn_constants.get_default_hermes_root", lambda: tmp_path

@@ -112,8 +112,8 @@ class TestGatewayRunnerRegistration:
         # Stub out heavy dependencies if not already present
         stubs = [
             "dotenv",
-            "hermes_cli.env_loader",
-            "hermes_cli.config",
+            "muninn_cli.env_loader",
+            "muninn_cli.config",
             "muninn_constants",
         ]
         _orig = {}

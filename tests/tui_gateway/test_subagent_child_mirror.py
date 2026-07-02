@@ -23,8 +23,8 @@ def server():
             "muninn_constants": MagicMock(
                 get_hermes_home=MagicMock(return_value="/tmp/hermes_test_child_mirror")
             ),
-            "hermes_cli.env_loader": MagicMock(),
-            "hermes_cli.banner": MagicMock(),
+            "muninn_cli.env_loader": MagicMock(),
+            "muninn_cli.banner": MagicMock(),
             "muninn_state": MagicMock(),
         },
     ):

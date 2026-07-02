@@ -253,7 +253,7 @@ def _apply_tool_request_middleware_for_agent(
     tool_call_id: str,
 ) -> tuple[dict, list[dict[str, Any]]]:
     try:
-        from hermes_cli.middleware import apply_tool_request_middleware
+        from muninn_cli.middleware import apply_tool_request_middleware
 
         result = apply_tool_request_middleware(
             function_name,
@@ -287,7 +287,7 @@ def _run_agent_tool_execution_middleware(
         observed_args = next_args if isinstance(next_args, dict) else function_args
         return execute(observed_args)
 
-    from hermes_cli.middleware import run_tool_execution_middleware
+    from muninn_cli.middleware import run_tool_execution_middleware
 
     result = run_tool_execution_middleware(
         function_name,
@@ -415,7 +415,7 @@ def execute_tool_calls_concurrent(agent, assistant_message, messages: list, effe
             )
         else:
             try:
-                from hermes_cli.plugins import get_pre_tool_call_block_message
+                from muninn_cli.plugins import get_pre_tool_call_block_message
                 block_message = get_pre_tool_call_block_message(
                     function_name,
                     function_args,
@@ -1028,7 +1028,7 @@ def execute_tool_calls_sequential(agent, assistant_message, messages: list, effe
             _block_error_type = "tool_scope_block"
         else:
             try:
-                from hermes_cli.plugins import get_pre_tool_call_block_message
+                from muninn_cli.plugins import get_pre_tool_call_block_message
                 _block_msg = get_pre_tool_call_block_message(
                     function_name,
                     function_args,
