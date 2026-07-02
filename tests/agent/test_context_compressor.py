@@ -10,7 +10,7 @@ from agent.context_compressor import (
     SUMMARY_PREFIX,
     COMPRESSED_SUMMARY_METADATA_KEY,
 )
-from hermes_state import SessionDB
+from muninn_state import SessionDB
 
 
 @pytest.fixture()

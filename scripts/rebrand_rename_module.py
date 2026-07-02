@@ -17,9 +17,11 @@
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
+import time
 import pathlib
 
 SELF = "rebrand_rename_module.py"
@@ -36,6 +38,30 @@ def py_files():
         yield p
 
 
+def atomic_write(path: pathlib.Path, text: str) -> None:
+    """Write via a temp file + os.replace, retrying once on transient OSError.
+
+    In-place ``write_text`` on very large files intermittently raises
+    ``OSError: [Errno 22]`` on Windows; the temp-file + atomic-replace pattern
+    avoids it and guarantees a file is never left half-written.
+    """
+    tmp = path.with_suffix(path.suffix + ".rebrandtmp")
+    for attempt in range(2):
+        try:
+            tmp.write_text(text, encoding="utf-8")
+            os.replace(tmp, path)
+            return
+        except OSError:
+            if tmp.exists():
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+            if attempt == 1:
+                raise
+            time.sleep(0.2)
+
+
 def main(old: str, new: str) -> None:
     old_file = pathlib.Path(f"{old}.py")
     old_pkg = pathlib.Path(old)
@@ -50,7 +76,7 @@ def main(old: str, new: str) -> None:
         text = p.read_text(encoding="utf-8")
         new_text = pat.sub(new, text)
         if new_text != text:
-            p.write_text(new_text, encoding="utf-8")
+            atomic_write(p, new_text)
             changed += 1
             print(f"updated {p}")
     print(f"--- {changed} file(s) updated; {old} -> {new}")

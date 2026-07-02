@@ -96,7 +96,7 @@ from .whatsapp_identity import (
 from utils import atomic_replace
 
 # Session keys/ids flow into filesystem paths downstream (e.g.
-# ``sessions_dir / f"{session_id}.json"`` in hermes_state, request-dump
+# ``sessions_dir / f"{session_id}.json"`` in muninn_state, request-dump
 # filenames in agent_runtime_helpers). Any value that could escape the
 # sessions directory as a path must be rejected at the entry boundary.
 # Rejects: parent traversal (``..``), a path separator anywhere (``/`` or
@@ -545,7 +545,7 @@ def build_session_context_prompt(
     lines.append("")
     lines.append("**Delivery options for scheduled tasks:**")
 
-    from hermes_constants import display_hermes_home
+    from muninn_constants import display_hermes_home
 
     # Origin delivery
     if context.source.platform == Platform.LOCAL:
@@ -891,7 +891,7 @@ class SessionStore:
         # Initialize SQLite session database
         self._db = None
         try:
-            from hermes_state import SessionDB
+            from muninn_state import SessionDB
             self._db = SessionDB()
         except Exception as e:
             print(f"[gateway] Warning: SQLite session store unavailable, falling back to JSONL: {e}")
@@ -1320,7 +1320,7 @@ class SessionStore:
                 # Drop the stale entry and fall through to the recovery path
                 # below.  Leaving db_end_session_id None routes us into
                 # _recover_session_from_db, whose finder
-                # (hermes_state.find_latest_gateway_session_for_peer) selects
+                # (muninn_state.find_latest_gateway_session_for_peer) selects
                 # rows WHERE `ended_at IS NULL OR end_reason = 'agent_close'`
                 # — so it REOPENS gateway-cleanup-ended ('agent_close') rows and
                 # resumes the SAME session_id (transcript preserved), but returns

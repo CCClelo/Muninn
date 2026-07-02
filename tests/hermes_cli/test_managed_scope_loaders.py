@@ -96,9 +96,9 @@ def test_tui_loader_does_not_persist_managed_back(homes, monkeypatch):
 def test_logging_config_honors_managed(homes, monkeypatch):
     home, managed = homes
     _seed(home, managed, user="logging:\n  level: INFO\n", mgd="logging:\n  level: DEBUG\n")
-    import hermes_logging
+    import muninn_logging
 
-    level, _max, _bk = hermes_logging._read_logging_config()
+    level, _max, _bk = muninn_logging._read_logging_config()
     assert level == "DEBUG"
 
 

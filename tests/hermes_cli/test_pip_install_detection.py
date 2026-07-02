@@ -153,7 +153,7 @@ def test_container_without_stamp_is_not_docker(tmp_path):
     (tmp_path / ".git").mkdir()
     with patch("hermes_cli.config.get_managed_system", return_value=None), \
          patch("hermes_cli.config.get_hermes_home", return_value=tmp_path), \
-         patch("hermes_constants.is_container", return_value=True):
+         patch("muninn_constants.is_container", return_value=True):
         from hermes_cli.config import detect_install_method
         assert detect_install_method(project_root=tmp_path) == "git"
 
@@ -162,7 +162,7 @@ def test_container_pip_install_without_stamp_is_pip(tmp_path):
     """Container + no .git + no stamp -> pip, not docker (issue #34397)."""
     with patch("hermes_cli.config.get_managed_system", return_value=None), \
          patch("hermes_cli.config.get_hermes_home", return_value=tmp_path), \
-         patch("hermes_constants.is_container", return_value=True):
+         patch("muninn_constants.is_container", return_value=True):
         from hermes_cli.config import detect_install_method
         assert detect_install_method(project_root=tmp_path) == "pip"
 
@@ -183,7 +183,7 @@ def test_banner_warns_on_pip_install(tmp_path):
     (hh / ".install_method").write_text("pip\n")
 
     with patch("hermes_cli.config.get_hermes_home", return_value=hh), \
-         patch("hermes_constants.get_hermes_home", return_value=hh):
+         patch("muninn_constants.get_hermes_home", return_value=hh):
         buf = io.StringIO()
         # Wide console so the warning isn't wrapped across lines in the panel.
         console = Console(file=buf, width=400, force_terminal=False, color_system=None)
@@ -209,7 +209,7 @@ def test_banner_no_pip_warning_on_git_install(tmp_path):
     (hh / ".install_method").write_text("git\n")
 
     with patch("hermes_cli.config.get_hermes_home", return_value=hh), \
-         patch("hermes_constants.get_hermes_home", return_value=hh):
+         patch("muninn_constants.get_hermes_home", return_value=hh):
         buf = io.StringIO()
         console = Console(file=buf, width=400, force_terminal=False, color_system=None)
         banner.build_welcome_banner(

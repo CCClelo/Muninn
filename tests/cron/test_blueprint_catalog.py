@@ -159,8 +159,8 @@ def isolated_home(tmp_path, monkeypatch):
     home = tmp_path / ".hermes"
     home.mkdir()
     monkeypatch.setenv("HERMES_HOME", str(home))
-    import hermes_constants
-    importlib.reload(hermes_constants)
+    import muninn_constants
+    importlib.reload(muninn_constants)
     import cron.jobs as jobs
     importlib.reload(jobs)
     return jobs

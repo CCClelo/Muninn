@@ -27,7 +27,7 @@ _IS_WINDOWS = platform.system() == "Windows"
 from pathlib import Path
 from typing import Dict, Optional, Any
 
-from hermes_constants import (
+from muninn_constants import (
     find_node_executable,
     get_hermes_dir,
     with_hermes_node_path,

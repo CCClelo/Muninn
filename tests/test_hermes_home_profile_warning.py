@@ -20,13 +20,13 @@ import pytest
 
 @pytest.fixture
 def fresh_constants(monkeypatch, tmp_path):
-    """Import hermes_constants fresh and reset the one-shot warn flag."""
+    """Import muninn_constants fresh and reset the one-shot warn flag."""
     import importlib
-    import hermes_constants
-    importlib.reload(hermes_constants)
+    import muninn_constants
+    importlib.reload(muninn_constants)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.delenv("HERMES_HOME", raising=False)
-    return hermes_constants
+    return muninn_constants
 
 
 class TestGetHermesHomeProfileWarning:

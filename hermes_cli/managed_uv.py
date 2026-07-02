@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 from typing import Optional
 
-from hermes_constants import get_hermes_home
+from muninn_constants import get_hermes_home
 
 logger = logging.getLogger(__name__)
 

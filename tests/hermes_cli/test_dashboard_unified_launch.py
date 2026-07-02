@@ -84,7 +84,7 @@ class TestUnifiedDashboardRouting:
         # HERMES_HOME.  For a standard install (HERMES_HOME unset) that root is
         # the platform-native default (~/.hermes), NOT dropped — see the Docker
         # test below for why we resolve explicitly instead of popping.
-        from hermes_constants import get_default_hermes_root
+        from muninn_constants import get_default_hermes_root
         assert env.get("HERMES_HOME") == str(get_default_hermes_root())
 
     def test_reexec_pins_docker_machine_root(self, main_mod, monkeypatch):
@@ -205,7 +205,7 @@ class TestUnifiedDashboardRouting:
         monkeypatch.setitem(sys.modules, "uvicorn", types.SimpleNamespace())
         monkeypatch.setitem(
             sys.modules,
-            "hermes_logging",
+            "muninn_logging",
             types.SimpleNamespace(setup_logging=lambda **_k: None),
         )
         monkeypatch.setitem(
