@@ -6,7 +6,7 @@ requires = ["setuptools>=77.0,<83"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hermes-agent"
+name = "muninn"
 version = "0.18.0"
 description = "The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere"
 readme = "README.md"
@@ -305,6 +305,10 @@ all = [
 ]
 
 [project.scripts]
+muninn = "muninn_cli.main:main"
+muninn-agent = "run_agent:main"
+muninn-acp = "acp_adapter.entry:main"
+# Deprecated aliases (backward compatibility) — prefer the muninn-* names.
 hermes = "muninn_cli.main:main"
 hermes-agent = "run_agent:main"
 hermes-acp = "acp_adapter.entry:main"
