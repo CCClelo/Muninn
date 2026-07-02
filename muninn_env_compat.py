@@ -1,11 +1,10 @@
-"""HERMES_* <-> MUNINN_* 环境变量与家目录向后兼容归一化层。
+"""HERMES_* <-> MUNINN_* 环境变量向后兼容归一化层。
 
 在任何配置读取之前调用 normalize_env(),使散落各处对旧名/新名的直读都成立。
 """
 from __future__ import annotations
 
 import os
-import pathlib
 import warnings
 
 _OLD = "HERMES_"
@@ -38,21 +37,3 @@ def normalize_env(env: dict[str, str] | None = None, *, warn: bool = True) -> No
         elif key.startswith(_NEW):
             old_key = _OLD + key[len(_NEW):]
             target.setdefault(old_key, target[key])  # 回填旧名,兼容未改的读取点
-
-
-def resolve_home() -> pathlib.Path:
-    v = os.environ.get("MUNINN_HOME")
-    if v:
-        return pathlib.Path(v)
-    v = os.environ.get("HERMES_HOME")
-    if v:
-        _warn_once("HERMES_HOME")
-        return pathlib.Path(v)
-    muninn_home = pathlib.Path.home() / ".muninn"
-    if muninn_home.exists():
-        return muninn_home
-    hermes_home = pathlib.Path.home() / ".hermes"
-    if hermes_home.exists():
-        _warn_once("~/.hermes")
-        return hermes_home
-    return muninn_home

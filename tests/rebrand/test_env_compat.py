@@ -1,5 +1,3 @@
-import pathlib
-import pytest
 import muninn_env_compat as ec
 
 
@@ -28,17 +26,3 @@ def test_unrelated_keys_untouched():
     env = {"PATH": "/usr/bin"}
     ec.normalize_env(env, warn=False)
     assert env == {"PATH": "/usr/bin"}
-
-
-def test_resolve_home_prefers_muninn_env(monkeypatch, tmp_path):
-    monkeypatch.setenv("MUNINN_HOME", str(tmp_path / "m"))
-    monkeypatch.delenv("HERMES_HOME", raising=False)
-    assert ec.resolve_home() == tmp_path / "m"
-
-
-def test_resolve_home_falls_back_to_hermes_home(monkeypatch, tmp_path):
-    monkeypatch.delenv("MUNINN_HOME", raising=False)
-    monkeypatch.setenv("HERMES_HOME", str(tmp_path / "h"))
-    ec._warned.clear()  # 确保弃用警告在本用例中确实触发,与执行顺序无关
-    with pytest.warns(DeprecationWarning):
-        assert ec.resolve_home() == tmp_path / "h"
