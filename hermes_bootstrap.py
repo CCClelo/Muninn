@@ -189,6 +189,14 @@ def activate_durable_lazy_target() -> None:
 # import side effect does the right thing.
 apply_windows_utf8_bootstrap()
 
+# Normalize HERMES_* <-> MUNINN_* env vars (and back-fill both spellings)
+# before any env-dependent bootstrap logic runs — notably
+# ``activate_durable_lazy_target`` below reads ``HERMES_LAZY_INSTALL_TARGET``.
+# This is the single chokepoint that lets the ~1570 scattered os.getenv
+# sites read either spelling during the rebrand. stdlib-only, no cost.
+from muninn_env_compat import normalize_env as _muninn_normalize_env
+_muninn_normalize_env()
+
 # Activate the durable lazy-install target (immutable Docker images) so
 # packages installed into the data volume on a previous run are importable
 # this run, before any backend module imports its SDK. No-op when unset.
