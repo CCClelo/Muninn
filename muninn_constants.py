@@ -978,3 +978,9 @@ FINISH_REASON_LENGTH = "length"
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_MODELS_URL = f"{OPENROUTER_BASE_URL}/models"
+
+# Base URL for product documentation. Configurable via MUNINN_DOCS_URL so a
+# self-hosted docs site can be pointed to without code changes; the default
+# still points at the upstream docs during the rebrand (see rebrand spec,
+# category 6: externalize infra URLs, default upstream).
+DOCS_BASE_URL = os.environ.get("MUNINN_DOCS_URL", "https://hermes-agent.nousresearch.com")
